@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whirlwind Charactron 1951 — Interactive P7 Phosphor Tube &amp; SAGE Light Gun</title>
+  <meta name="description" content="Point your cursor like a 1955 SAGE light gun at radar blips on a decaying round P7 phosphor tube. Interactive chronicle of MIT's Whirlwind I and the birth of real-time computer graphics.">
+  <meta name="author" content="Neal Frazier Tech (@1nc0gn30)">
+  <meta name="theme-color" content="#07090b">
+  <link rel="canonical" href="https://1nc0gn30.github.io/whirlwind-1951-crt/">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Whirlwind Charactron 1951 — P7 Phosphor Tube &amp; SAGE Light Gun">
+  <meta property="og:description" content="Point your cursor like a 1955 SAGE light gun at radar blips on a decaying round P7 phosphor tube. Real-time Canvas vector simulation and MIT Whirlwind chronicle.">
+  <meta property="og:url" content="https://1nc0gn30.github.io/whirlwind-1951-crt/">
+  <meta property="og:image" content="https://1nc0gn30.github.io/whirlwind-1951-crt/og-preview.png">
+  <meta property="og:site_name" content="100 Websites in 30 Days — AI Autopilot Edition">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@1nc0gn30">
+  <meta name="twitter:creator" content="@nealfraziertech">
+  <meta name="twitter:title" content="Whirlwind Charactron 1951 — P7 Phosphor Tube &amp; SAGE Light Gun">
+  <meta name="twitter:description" content="Interactive P7 dual-layer phosphor CRT simulator, 1951 bouncing ball demo, Charactron glyph matrix, and 1955 SAGE light gun tracker.">
+  <meta name="twitter:image" content="https://1nc0gn30.github.io/whirlwind-1951-crt/og-preview.png">
+
+  <!-- Google Fonts: Syne, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Schema.org JSON-LD @graph -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Whirlwind Charactron 1951",
+        "url": "https://1nc0gn30.github.io/whirlwind-1951-crt/",
+        "description": "Interactive P7 dual-layer phosphor CRT simulation and historical chronicle of MIT's Whirlwind I, the Charactron shaped-beam tube, and the 1955 SAGE light gun.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Person",
+          "name": "Neal Frazier",
+          "alternateName": "1nc0gn30",
+          "url": "https://www.nealfrazier.tech/autopilot-100"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Neal Frazier Tech • NullAI Platform",
+          "url": "https://nullai.tech"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does a P7 dual-layer phosphor tube work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A P7 CRT screen stacks two phosphor layers: a fast blue-white layer struck directly by the electron beam, and a long-persistence yellow-green layer that glows underneath for several seconds after each radar sweep passes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How did the 1955 SAGE light gun detect a radar blip?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instead of projecting light onto the screen, the SAGE light gun contained a photomultiplier tube that sensed the exact microsecond a radar target flashed blue-white beneath the barrel, allowing the AN/FSQ-7 computer to identify which track was selected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this simulation run locally without a backend or paywall?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Everything renders client-side in your browser using HTML5 Canvas and Web Audio synthesis with zero paywalls, zero accounts, and zero external tracking scripts."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #06080a;
+      --bg-console: #0d1116;
+      --bg-panel: #12171e;
+      --bg-panel-elev: #171e27;
+      --border-hair: rgba(168, 236, 255, 0.12);
+      --border-brass: rgba(217, 155, 67, 0.36);
+      --text-primary: #e8eef2;
+      --text-muted: #91a0ad;
+      --text-dim: #657380;
+      --phosphor-flash: #b8f2ff;
+      --phosphor-core: #9be05a;
+      --phosphor-mid: #5ca832;
+      --phosphor-deep: #244813;
+      --brass: #d99b43;
+      --brass-soft: rgba(217, 155, 67, 0.14);
+      --alert: #ff7a59;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(92, 168, 50, 0.08), transparent 42%),
+        radial-gradient(circle at 80% 10%, rgba(217, 155, 67, 0.06), transparent 38%),
+        linear-gradient(180deg, #06080a 0%, #090d11 55%, #06080a 100%);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--phosphor-flash);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Subtle CRT film grain overlay across page */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.025;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.18) 0px,
+          rgba(255, 255, 255, 0.18) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Archival Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 8, 10, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hair);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-pip {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--phosphor-core);
+      box-shadow: 0 0 12px var(--phosphor-core), 0 0 24px rgba(155, 224, 90, 0.5);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border: 1px solid var(--border-brass);
+      background: var(--brass-soft);
+      color: var(--brass);
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--phosphor-core);
+      color: var(--phosphor-flash);
+      background: var(--bg-panel-elev);
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      border-color: rgba(155, 224, 90, 0.55);
+      background: rgba(92, 168, 50, 0.18);
+      color: var(--phosphor-flash);
+    }
+
+    .btn-primary:hover {
+      background: rgba(92, 168, 50, 0.3);
+      border-color: var(--phosphor-flash);
+    }
+
+    .btn-brass {
+      border-color: var(--border-brass);
+      background: var(--brass-soft);
+      color: var(--brass);
+    }
+
+    .btn-brass:hover {
+      border-color: var(--brass);
+      background: rgba(217, 155, 67, 0.24);
+      color: #f6cf8a;
+    }
+
+    .btn-alert {
+      border-color: rgba(255, 122, 89, 0.45);
+      background: rgba(255, 122, 89, 0.12);
+      color: #ffb09c;
+    }
+
+    .btn-alert:hover {
+      border-color: var(--alert);
+      background: rgba(255, 122, 89, 0.24);
+      color: #fff;
+    }
+
+    /* Hero Intro */
+    .hero-head {
+      padding: 28px 0 20px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      border-bottom: 1px solid var(--border-hair);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      line-height: 1.02;
+      font-weight: 800;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+      color: #f3f7fa;
+    }
+
+    .hero-head h1 span {
+      color: var(--phosphor-core);
+      text-shadow: 0 0 22px rgba(155, 224, 90, 0.28);
+    }
+
+    .hero-sub {
+      margin: 0;
+      max-width: 660px;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tab {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--border-hair);
+      border-radius: 4px;
+      background: var(--bg-console);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab:hover {
+      color: var(--text-primary);
+      border-color: rgba(168, 236, 255, 0.35);
+    }
+
+    .mode-tab.active {
+      background: rgba(155, 224, 90, 0.16);
+      border-color: var(--phosphor-core);
+      color: var(--phosphor-flash);
+      box-shadow: inset 0 0 16px rgba(155, 224, 90, 0.16);
+    }
+
+    /* Main Workstation Grid */
+    .workstation {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.85fr);
+      gap: 24px;
+      padding: 24px 0 36px;
+      align-items: start;
+    }
+
+    /* Round P7 CRT Bezel */
+    .crt-housing {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 45%, #161c22 0%, #0b0e12 68%, #050709 100%);
+      border: 1px solid rgba(168, 236, 255, 0.16);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .crt-top-strip {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      flex-wrap: wrap;
+    }
+
+    .crt-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--phosphor-core);
+    }
+
+    .crt-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--phosphor-core);
+      box-shadow: 0 0 8px var(--phosphor-core);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .crt-bezel-outer {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 18px;
+      background:
+        conic-gradient(from 40deg, #272e36, #14191f, #2f3842, #11151b, #272e36);
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.14),
+        inset 0 -8px 20px rgba(0, 0, 0, 0.85),
+        0 18px 46px rgba(0, 0, 0, 0.85),
+        0 0 40px rgba(92, 168, 50, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .crt-screw {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #b98a42, #4d3716 70%, #1d150a);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+    .crt-screw::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      top: 5px;
+      height: 1.5px;
+      background: rgba(0, 0, 0, 0.7);
+      transform: rotate(35deg);
+    }
+    .screw-tl { top: 14%; left: 14%; }
+    .screw-tr { top: 14%; right: 14%; }
+    .screw-bl { bottom: 14%; left: 14%; }
+    .screw-br { bottom: 14%; right: 14%; }
+
+    .crt-screen-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #020403;
+      border: 3px solid #090c0a;
+      box-shadow:
+        inset 0 0 55px rgba(0, 0, 0, 0.95),
+        inset 0 0 18px rgba(155, 224, 90, 0.14);
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    canvas#crtCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Curved glass reflection overlay */
+    .crt-glass-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 32% 24%, rgba(210, 246, 255, 0.085), transparent 38%),
+        radial-gradient(circle at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    .crt-caption-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      border-top: 1px solid rgba(168, 236, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .crt-caption-bar strong {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Charactron Input Bar (visible in Charactron mode) */
+    .charactron-bar {
+      width: 100%;
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .charactron-bar.visible {
+      display: flex;
+    }
+    .charactron-input {
+      flex: 1 1 220px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border-hair);
+      background: #070a0d;
+      color: var(--phosphor-flash);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .charactron-input:focus {
+      outline: none;
+      border-color: var(--phosphor-core);
+      box-shadow: 0 0 0 2px rgba(155, 224, 90, 0.18);
+    }
+
+    /* Right Console Panel */
+    .console-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel {
+      background: var(--bg-console);
+      border: 1px solid var(--border-hair);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(168, 236, 255, 0.08);
+    }
+
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin: 0;
+    }
+
+    .panel-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+    }
+
+    /* Telemetry Grid */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .metric-cell {
+      background: #080b0f;
+      border: 1px solid rgba(168, 236, 255, 0.08);
+      border-radius: 6px;
+      padding: 9px 10px;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--phosphor-flash);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metric-val.amber {
+      color: var(--brass);
+    }
+    .metric-val.alert {
+      color: var(--alert);
+    }
+
+    .target-card {
+      background: rgba(92, 168, 50, 0.07);
+      border: 1px solid rgba(155, 224, 90, 0.25);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .target-card.empty {
+      background: #080b0f;
+      border-color: rgba(168, 236, 255, 0.08);
+    }
+
+    .target-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .target-id {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--phosphor-core);
+    }
+
+    .target-class {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 2px;
+      border: 1px solid rgba(155, 224, 90, 0.4);
+      color: var(--phosphor-flash);
+      text-transform: uppercase;
+    }
+
+    .target-class.hostile {
+      border-color: rgba(255, 122, 89, 0.55);
+      color: #ffb09c;
+      background: rgba(255, 122, 89, 0.14);
+    }
+
+    .target-detail {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Sliders & Toggles */
+    .control-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .slider-group label span {
+      color: var(--phosphor-core);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 32px;
+      background: transparent;
+      cursor: pointer;
+      accent-color: var(--phosphor-core);
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-hair);
+      background: #080b0f;
+      color: var(--text-dim);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .toggle-btn .led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2b353e;
+      flex-shrink: 0;
+    }
+
+    .toggle-btn.on {
+      border-color: rgba(155, 224, 90, 0.45);
+      color: var(--phosphor-flash);
+      background: rgba(92, 168, 50, 0.12);
+    }
+
+    .toggle-btn.on .led {
+      background: var(--phosphor-core);
+      box-shadow: 0 0 8px var(--phosphor-core);
+    }
+
+    /* Event Log */
+    .log-box {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.55;
+      max-height: 165px;
+      overflow-y: auto;
+      background: #06090c;
+      border: 1px solid rgba(168, 236, 255, 0.08);
+      border-radius: 6px;
+      padding: 10px;
+      color: var(--text-muted);
+    }
+
+    .log-entry {
+      border-bottom: 1px dashed rgba(168, 236, 255, 0.06);
+      padding: 3px 0;
+      word-break: break-word;
+    }
+    .log-entry:last-child {
+      border-bottom: none;
+    }
+    .log-ts {
+      color: var(--brass);
+      margin-right: 6px;
+    }
+    .log-hi {
+      color: var(--phosphor-core);
+    }
+    .log-warn {
+      color: var(--alert);
+    }
+
+    /* Editorial Sections */
+    .section {
+      padding: 40px 0;
+      border-top: 1px solid var(--border-hair);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin: 4px 0 0;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 520px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Chronicle Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .era-card {
+      text-align: left;
+      background: var(--bg-console);
+      border: 1px solid var(--border-hair);
+      border-radius: 8px;
+      padding: 14px;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: border-color 0.16s ease, transform 0.14s ease, background 0.16s ease;
+    }
+
+    .era-card:hover {
+      border-color: rgba(155, 224, 90, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .era-card.active {
+      border-color: var(--brass);
+      background: rgba(217, 155, 67, 0.08);
+      box-shadow: 0 0 24px rgba(217, 155, 67, 0.08);
+    }
+
+    .era-year {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brass);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .era-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+
+    .era-teaser {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .dossier-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-brass);
+      border-radius: 10px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .dossier-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin: 4px 0 10px;
+      color: #f3f7fa;
+    }
+
+    .dossier-panel p {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--text-muted);
+    }
+
+    .dossier-specs {
+      background: #080b0f;
+      border: 1px solid rgba(168, 236, 255, 0.1);
+      border-radius: 8px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+
+    .dossier-specs strong {
+      color: var(--phosphor-core);
+    }
+
+    /* Tube Anatomy */
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .anatomy-card {
+      background: var(--bg-console);
+      border: 1px solid var(--border-hair);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .anatomy-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--phosphor-core);
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .anatomy-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+    }
+
+    .anatomy-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .diagram-box {
+      margin-top: 18px;
+      background: #080b0f;
+      border: 1px solid var(--border-hair);
+      border-radius: 10px;
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--bg-console);
+      border: 1px solid var(--border-hair);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .faq-item h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin: 0 0 8px;
+      color: var(--text-primary);
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-hair);
+      background: #050709;
+      padding: 28px 0 36px;
+      margin-top: 20px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--phosphor-flash);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .hero-head {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      .workstation {
+        grid-template-columns: 1fr;
+      }
+      .dossier-panel {
+        grid-template-columns: 1fr;
+      }
+      .anatomy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .container {
+        padding: 0 14px;
+      }
+      .crt-housing {
+        padding: 12px;
+      }
+      .crt-bezel-outer {
+        padding: 12px;
+      }
+      .action-row,
+      .toggle-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-title {
+        font-size: 0.88rem;
+      }
+      .topbar-actions {
+        width: 100%;
+      }
+      .topbar-actions .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .crt-status-dot { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-pip" aria-hidden="true"></span>
+        <span class="brand-title">Whirlwind Charactron 1951</span>
+        <span class="brand-badge">#083 · DAY 26/100</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="headerAudioBtn" class="btn" type="button" aria-pressed="false">AUDIO: OFF</button>
+        <a class="btn btn-brass" href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-head">
+      <div>
+        <div class="kicker">
+          <span>HIDDEN TECH HISTORY</span>
+          <span>•</span>
+          <span>MIT PROJECT WHIRLWIND &amp; AN/FSQ-7 SAGE</span>
+        </div>
+        <h1>The Tube That Saw <span>Real-Time</span></h1>
+        <p class="hero-sub">
+          Point your cursor like a 1955 SAGE light gun at radar blips on a decaying round P7 phosphor tube. Click any glowing track to lock the photomultiplier pickup, read its Charactron vector tag, and dispatch an interceptor.
+        </p>
+      </div>
+      <nav class="mode-tabs" role="tablist" aria-label="CRT Simulation Modes">
+        <button class="mode-tab active" data-mode="sage" role="tab" aria-selected="true" type="button">SAGE 1955</button>
+        <button class="mode-tab" data-mode="ball" role="tab" aria-selected="false" type="button">1951 Bouncing Ball</button>
+        <button class="mode-tab" data-mode="charactron" role="tab" aria-selected="false" type="button">Charactron Matrix</button>
+      </nav>
+    </section>
+
+    <section class="workstation" aria-label="Interactive P7 CRT Workstation">
+      <!-- Round P7 Tube -->
+      <div class="crt-housing">
+        <div class="crt-top-strip">
+          <span class="crt-status-pill"><span class="crt-status-dot" aria-hidden="true"></span><span id="tubeStatusLabel">P7 PHOSPHOR · AN/FSQ-7 SECTOR 01</span></span>
+          <span id="beamReadout">SWEEP: 000° · 60 FPS</span>
+        </div>
+
+        <div class="crt-bezel-outer">
+          <span class="crt-screw screw-tl" aria-hidden="true"></span>
+          <span class="crt-screw screw-tr" aria-hidden="true"></span>
+          <span class="crt-screw screw-bl" aria-hidden="true"></span>
+          <span class="crt-screw screw-br" aria-hidden="true"></span>
+          <div class="crt-screen-wrap" id="screenWrap">
+            <canvas id="crtCanvas" width="600" height="600" role="img" aria-label="Interactive round P7 phosphor CRT displaying MIT Whirlwind and SAGE radar blips, rotating sweep beam, Cape Cod coastline vectors, and light gun reticle"></canvas>
+            <div class="crt-glass-glare" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="charactron-bar" id="charactronBar">
+          <input id="charactronInput" class="charactron-input" type="text" maxlength="24" value="WHIRLWIND 1951" aria-label="Text to project through the Charactron shaped-beam matrix">
+          <button id="charactronFlashBtn" class="btn btn-primary" type="button">Flash Matrix</button>
+        </div>
+
+        <div class="crt-caption-bar">
+          <span id="crtHint"><strong>LIGHT GUN:</strong> Aim crosshair over a blip and click/tap to lock track.</span>
+          <span>PHOSPHOR: <strong>P7 (BLUE FLASH / YELLOW-GREEN TAIL)</strong></span>
+        </div>
+      </div>
+
+      <!-- Right Console -->
+      <aside class="console-col" aria-label="SAGE Operator Console">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Light Gun Pickup &amp; Lock</h2>
+            <span class="panel-tag">OCTAL I/O</span>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="metric-cell">
+              <div class="metric-label">Gun Coord (Oct)</div>
+              <div class="metric-val" id="coordReadout">0400, 0400</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">Bearing / Range</div>
+              <div class="metric-val amber" id="polarReadout">000° / 000 NM</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">Active Tracks</div>
+              <div class="metric-val" id="trackCountReadout">00</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">Intercepts</div>
+              <div class="metric-val" id="interceptCountReadout">00</div>
+            </div>
+          </div>
+
+          <div class="target-card empty" id="targetCard">
+            <div class="target-row">
+              <span class="target-id" id="targetId">NO TRACK LOCKED</span>
+              <span class="target-class" id="targetClass">STANDBY</span>
+            </div>
+            <p class="target-detail" id="targetDetail">
+              Aim the light gun reticle at any glowing radar return inside the P7 tube and pull the trigger (click or tap) to query its Charactron vector tag.
+            </p>
+          </div>
+
+          <div class="action-row">
+            <button id="interceptBtn" class="btn btn-primary" type="button" disabled>Assign Interceptor</button>
+            <button id="spawnBogieBtn" class="btn btn-alert" type="button">Spawn Unknown</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Tube Calibration</h2>
+            <span class="panel-tag">LIVE PARAMS</span>
+          </div>
+
+          <div class="control-list">
+            <div class="slider-group">
+              <label for="persistSlider">P7 Decay Persistence <span id="persistVal">2.6 s</span></label>
+              <input id="persistSlider" type="range" min="0.5" max="6.0" step="0.1" value="2.6">
+            </div>
+            <div class="slider-group">
+              <label for="sweepSlider">Sweep Rotation <span id="sweepVal">10 RPM</span></label>
+              <input id="sweepSlider" type="range" min="2" max="24" step="1" value="10">
+            </div>
+            <div class="slider-group">
+              <label for="gainSlider">Phosphor Beam Gain <span id="gainVal">100%</span></label>
+              <input id="gainSlider" type="range" min="50" max="150" step="5" value="100">
+            </div>
+          </div>
+
+          <div class="toggle-grid">
+            <button id="toggleMapBtn" class="toggle-btn on" type="button" aria-pressed="true"><span>Cape Cod Map</span><span class="led" aria-hidden="true"></span></button>
+            <button id="toggleRingsBtn" class="toggle-btn on" type="button" aria-pressed="true"><span>Range Rings</span><span class="led" aria-hidden="true"></span></button>
+            <button id="toggleGridBtn" class="toggle-btn" type="button" aria-pressed="false"><span>Octal Grid</span><span class="led" aria-hidden="true"></span></button>
+            <button id="clearTubeBtn" class="btn" type="button" style="min-height:44px;">Erase Tube</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Operator Intercept Log</h2>
+            <span class="panel-tag">LIVE TAPE</span>
+          </div>
+          <div class="log-box" id="logBox" aria-live="polite"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Historical Chronicle -->
+    <section class="section" id="chronicle">
+      <div class="section-head">
+        <div>
+          <div class="kicker">ARCHIVAL TIMELINE · 1944–1963</div>
+          <h2>From Flight Trainer to Real-Time Graphics</h2>
+        </div>
+        <p>Select any milestone below to open the engineering dossier and load its matching simulation inside the P7 tube above.</p>
+      </div>
+
+      <div class="timeline-grid" id="timelineGrid"></div>
+
+      <div class="dossier-panel" id="dossierPanel">
+        <div>
+          <div class="kicker" id="dossierYear">1951 · MIT WHIRLWIND I</div>
+          <h3 id="dossierTitle">The Bouncing Ball Demo</h3>
+          <p id="dossierBody">
+            In the spring of 1951, Robert Everett and Charles Adams programmed Whirlwind I to compute and display a bouncing ball in real time on a 16-inch oscilloscope. Instead of waiting hours for punched-card printouts, engineers watched differential equations unfold smoothly on phosphor glass.
+          </p>
+          <button id="dossierLaunchBtn" class="btn btn-primary" type="button">Load In P7 Tube</button>
+        </div>
+        <div class="dossier-specs" id="dossierSpecs">
+          <div><strong>WORD SIZE:</strong> 16-bit parallel binary</div>
+          <div><strong>CLOCK RATE:</strong> ~16,000–20,000 ops/sec</div>
+          <div><strong>TUBES:</strong> ~5,000 vacuum tubes</div>
+          <div><strong>POWER DRAW:</strong> 150 kW</div>
+          <div><strong>DISPLAY:</strong> 16-in P7 dual-layer CRT</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tube Anatomy -->
+    <section class="section" id="anatomy">
+      <div class="section-head">
+        <div>
+          <div class="kicker">HARDWARE MECHANICS</div>
+          <h2>Inside the P7 &amp; Charactron Stack</h2>
+        </div>
+        <p>Why a single cathode-ray tube looked both electric blue and haunted yellow-green — and how a shaped metal disk drew text faster than software.</p>
+      </div>
+
+      <div class="anatomy-grid">
+        <article class="anatomy-card">
+          <div class="anatomy-num">LAYER 01 · FLASH</div>
+          <h3>Blue-White Fast Phosphor</h3>
+          <p>When the electron beam sweeps across a radar return, the inner zinc-sulfide layer flashes crisp blue-white for a few milliseconds. Operators read fresh positions immediately in dark rooms.</p>
+        </article>
+        <article class="anatomy-card">
+          <div class="anatomy-num">LAYER 02 · PERSISTENCE</div>
+          <h3>Yellow-Green Afterglow</h3>
+          <p>Ultraviolet and blue light from Layer 01 excites an outer zinc-cadmium-sulfide phosphor coat, creating a 2–6 second yellow-green decay tail so aircraft headings remain visible between sweeps.</p>
+        </article>
+        <article class="anatomy-card">
+          <div class="anatomy-num">LAYER 03 · PICKUP</div>
+          <h3>Light Gun Photomultiplier</h3>
+          <p>Pointing the pistol-shaped light gun at a target puts a sensitive photocell over that patch of glass. When the beam passes and flashes blue-white, an interrupt tells the computer which track you aimed at.</p>
+        </article>
+      </div>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 880 180" width="100%" height="auto" role="img" aria-label="Cross-section diagram of a Charactron shaped-beam tube feeding a P7 dual-layer phosphor screen and SAGE light gun photomultiplier">
+          <title>Charactron Shaped-Beam &amp; P7 Phosphor Light Gun Cross-Section</title>
+          <rect x="0" y="0" width="880" height="180" fill="#080b0f"/>
+          <!-- Electron gun -->
+          <rect x="34" y="68" width="90" height="44" rx="4" fill="#182028" stroke="#d99b43" stroke-width="1.5"/>
+          <text x="79" y="94" fill="#d99b43" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">E-GUN</text>
+          <!-- Matrix stencil -->
+          <line x1="250" y1="36" x2="250" y2="144" stroke="#9be05a" stroke-width="3" stroke-dasharray="10 6"/>
+          <text x="250" y="24" fill="#e8eef2" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">CHARACTRON MATRIX (64 GLYPHS)</text>
+          <!-- Beam lines -->
+          <line x1="124" y1="90" x2="250" y2="90" stroke="#b8f2ff" stroke-width="2"/>
+          <line x1="250" y1="90" x2="540" y2="54" stroke="#b8f2ff" stroke-width="2" stroke-opacity="0.85"/>
+          <line x1="250" y1="90" x2="540" y2="122" stroke="#9be05a" stroke-width="2" stroke-dasharray="5 5"/>
+          <!-- Deflection plates -->
+          <rect x="360" y="34" width="60" height="14" rx="2" fill="#1e2731" stroke="#657380"/>
+          <rect x="360" y="132" width="60" height="14" rx="2" fill="#1e2731" stroke="#657380"/>
+          <text x="390" y="166" fill="#91a0ad" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">X/Y DEFLECTION YOKE</text>
+          <!-- Dual-layer P7 screen -->
+          <rect x="540" y="24" width="12" height="132" fill="#b8f2ff" fill-opacity="0.85"/>
+          <rect x="552" y="24" width="14" height="132" fill="#9be05a" fill-opacity="0.72"/>
+          <text x="553" y="16" fill="#b8f2ff" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">P7 GLASS</text>
+          <circle cx="548" cy="54" r="10" fill="#b8f2ff" fill-opacity="0.35"/>
+          <circle cx="548" cy="54" r="4" fill="#ffffff"/>
+          <!-- Light gun -->
+          <path d="M585 54 L665 36 L665 72 Z" fill="rgba(217,155,67,0.16)" stroke="#d99b43" stroke-width="1.5"/>
+          <rect x="665" y="38" width="150" height="32" rx="4" fill="#182028" stroke="#d99b43" stroke-width="1.5"/>
+          <text x="740" y="58" fill="#d99b43" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">PHOTOMULTIPLIER</text>
+          <line x1="740" y1="70" x2="740" y2="118" stroke="#9be05a" stroke-width="1.5"/>
+          <rect x="645" y="118" width="190" height="32" rx="4" fill="#111a14" stroke="#9be05a" stroke-width="1.2"/>
+          <text x="740" y="138" fill="#9be05a" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">INTERRUPT -> TRACK ID</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head">
+        <div>
+          <div class="kicker">REFERENCE NOTES</div>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>How does a P7 dual-layer phosphor tube work?</h3>
+          <p>A P7 CRT stacks two phosphor layers: a fast blue-white layer struck directly by the electron beam, and a long-persistence yellow-green layer underneath that glows for several seconds after each sweep passes.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How did the 1955 SAGE light gun detect a radar blip?</h3>
+          <p>The SAGE light gun contained a photomultiplier tube that sensed the exact microsecond a radar target flashed blue-white beneath the barrel, allowing the AN/FSQ-7 computer to identify which track was selected.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does this simulation run locally without a backend?</h3>
+          <p>Yes. Everything runs client-side in your browser with HTML5 Canvas and Web Audio synthesis. Zero paywalls, zero accounts, and zero fake placeholder states.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform</div>
+      <div class="footer-links">
+        <a href="https://www.nealfrazier.tech/autopilot-100" target="_blank" rel="noopener noreferrer">Autopilot 100</a>
+        <a href="https://x.com/nealfraziertech" target="_blank" rel="noopener noreferrer">X (@nealfraziertech)</a>
+        <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- DOM Elements ----------
+      const canvas = document.getElementById('crtCanvas');
+      const ctx = canvas.getContext('2d');
+      const screenWrap = document.getElementById('screenWrap');
+
+      const persistCanvas = document.createElement('canvas');
+      persistCanvas.width = canvas.width;
+      persistCanvas.height = canvas.height;
+      const pCtx = persistCanvas.getContext('2d');
+
+      const modeTabs = Array.from(document.querySelectorAll('.mode-tab'));
+      const tubeStatusLabel = document.getElementById('tubeStatusLabel');
+      const beamReadout = document.getElementById('beamReadout');
+      const crtHint = document.getElementById('crtHint');
+      const charactronBar = document.getElementById('charactronBar');
+      const charactronInput = document.getElementById('charactronInput');
+      const charactronFlashBtn = document.getElementById('charactronFlashBtn');
+
+      const coordReadout = document.getElementById('coordReadout');
+      const polarReadout = document.getElementById('polarReadout');
+      const trackCountReadout = document.getElementById('trackCountReadout');
+      const interceptCountReadout = document.getElementById('interceptCountReadout');
+      const targetCard = document.getElementById('targetCard');
+      const targetIdEl = document.getElementById('targetId');
+      const targetClassEl = document.getElementById('targetClass');
+      const targetDetailEl = document.getElementById('targetDetail');
+
+      const interceptBtn = document.getElementById('interceptBtn');
+      const spawnBogieBtn = document.getElementById('spawnBogieBtn');
+      const headerAudioBtn = document.getElementById('headerAudioBtn');
+
+      const persistSlider = document.getElementById('persistSlider');
+      const persistVal = document.getElementById('persistVal');
+      const sweepSlider = document.getElementById('sweepSlider');
+      const sweepVal = document.getElementById('sweepVal');
+      const gainSlider = document.getElementById('gainSlider');
+      const gainVal = document.getElementById('gainVal');
+
+      const toggleMapBtn = document.getElementById('toggleMapBtn');
+      const toggleRingsBtn = document.getElementById('toggleRingsBtn');
+      const toggleGridBtn = document.getElementById('toggleGridBtn');
+      const clearTubeBtn = document.getElementById('clearTubeBtn');
+      const logBox = document.getElementById('logBox');
+
+      // ---------- Size & Geometry ----------
+      const SIZE = 600;
+      const CX = SIZE / 2;
+      const CY = SIZE / 2;
+      const RADIUS = SIZE * 0.465;
+
+      // ---------- State ----------
+      const state = {
+        mode: 'sage',
+        persistSec: 2.6,
+        sweepRpm: 10,
+        gain: 1.0,
+        showMap: true,
+        showRings: true,
+        showGrid: false,
+        audioOn: false,
+        sweepAngle: 0, // radians, 0 = north (-PI/2 drawn)
+        gunX: CX,
+        gunY: CY,
+        gunInside: false,
+        triggerFlash: 0,
+        lockedTrackId: null,
+        interceptCount: 0,
+        nextTrackNum: 15,
+        fps: 60,
+        lastTs: performance.now(),
+        ball: {
+          x: CX - 130,
+          y: CY - 90,
+          vx: 145,
+          vy: 0,
+          r: 9,
+          bounces: 0
+        },
+        charText: 'WHIRLWIND 1951',
+        charIndex: 0,
+        charTimer: 0
+      };
+
+      // ---------- Audio Engine (Web Audio API) ----------
+      let audioCtx = null;
+      function ensureAudio() {
+        if (!state.audioOn) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, dur, vol, type = 'sine', slideTo = null) {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), now + dur);
+        }
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(vol, now + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g);
+        g.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      function toggleAudio() {
+        state.audioOn = !state.audioOn;
+        headerAudioBtn.textContent = state.audioOn ? 'AUDIO: ON' : 'AUDIO: OFF';
+        headerAudioBtn.setAttribute('aria-pressed', String(state.audioOn));
+        headerAudioBtn.classList.toggle('btn-primary', state.audioOn);
+        if (state.audioOn) {
+          playTone(880, 0.09, 0.06, 'triangle');
+          logEvent('Relay audio enabled', 'hi');
+        }
+      }
+      headerAudioBtn.addEventListener('click', toggleAudio);
+
+      // ---------- Logging ----------
+      function octalTime() {
+        const d = new Date();
+        const s = (d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds()) % 32768;
+        return s.toString(8).padStart(5, '0');
+      }
+
+      function logEvent(msg, cls = '') {
+        const row = document.createElement('div');
+        row.className = 'log-entry';
+        const ts = document.createElement('span');
+        ts.className = 'log-ts';
+        ts.textContent = `[${octalTime()}]`;
+        const text = document.createElement('span');
+        if (cls === 'hi') text.className = 'log-hi';
+        if (cls === 'warn') text.className = 'log-warn';
+        text.textContent = msg;
+        row.appendChild(ts);
+        row.appendChild(text);
+        logBox.prepend(row);
+        while (logBox.children.length > 26) {
+          logBox.removeChild(logBox.lastChild);
+        }
+      }
+
+      // ---------- Cape Cod Vector Coastline (normalized -1..1) ----------
+      const CAPE_COD_VECTORS = [
+        // Mainland coast (north to south)
+        [[-0.36, -0.78], [-0.30, -0.58], [-0.26, -0.36], [-0.32, -0.18], [-0.22, -0.02], [-0.14, 0.14], [-0.18, 0.34], [-0.29, 0.50], [-0.42, 0.68]],
+        // Cape Cod arm
+        [[-0.14, 0.14], [0.06, 0.12], [0.26, 0.08], [0.38, -0.04], [0.40, -0.22], [0.34, -0.34], [0.28, -0.32], [0.33, -0.20], [0.29, -0.02], [0.16, 0.04], [-0.06, 0.07]],
+        // Nantucket
+        [[0.44, 0.32], [0.54, 0.30], [0.56, 0.36], [0.46, 0.38], [0.44, 0.32]],
+        // Martha's Vineyard
+        [[0.12, 0.30], [0.24, 0.28], [0.27, 0.36], [0.16, 0.38], [0.12, 0.30]],
+        // Otis AFB marker cross handled separately
+      ];
+      const OTIS_POS = { x: CX + 0.02 * RADIUS, y: CY + 0.16 * RADIUS };
+
+      // ---------- Radar Tracks ----------
+      let tracks = [];
+      let interceptors = [];
+
+      const CALLSIGNS_CIVIL = ['AA-412', 'TWA-08', 'NEA-77', 'EAL-219', 'PAA-104'];
+      const CALLSIGNS_UNKN = ['UNKN-71', 'UNKN-84', 'UNKN-92', 'BOGIE-A', 'BOGIE-B'];
+
+      function createTrack(type) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = (0.34 + Math.random() * 0.52) * RADIUS;
+        const x = CX + Math.cos(angle) * dist;
+        const y = CY + Math.sin(angle) * dist;
+        const heading = Math.atan2(CY - y, CX - x) + (Math.random() - 0.5) * 1.1;
+        const speed = type === 'hostile' ? 14 + Math.random() * 10 : 8 + Math.random() * 7;
+        const idNum = String(state.nextTrackNum++).padStart(3, '0');
+        const list = type === 'hostile' ? CALLSIGNS_UNKN : CALLSIGNS_CIVIL;
+        const callsign = list[Math.floor(Math.random() * list.length)];
+        return {
+          id: `TRK-${idNum}`,
+          callsign,
+          type, // 'civil' | 'hostile'
+          x,
+          y,
+          vx: Math.cos(heading) * speed,
+          vy: Math.sin(heading) * speed,
+          alt: type === 'hostile' ? 32000 + Math.floor(Math.random() * 12) * 1000 : 14000 + Math.floor(Math.random() * 14) * 1000,
+          knots: type === 'hostile' ? 460 + Math.floor(Math.random() * 150) : 220 + Math.floor(Math.random() * 120),
+          flash: 0.4,
+          history: [],
+          interceptedBy: null
+        };
+      }
+
+      function seedTracks() {
+        tracks = [
+          createTrack('hostile'),
+          createTrack('civil'),
+          createTrack('civil'),
+          createTrack('hostile'),
+          createTrack('civil')
+        ];
+        interceptors = [];
+        state.lockedTrackId = null;
+        updateTargetCard();
+      }
+
+      // ---------- Charactron 5x7 Matrix Glyphs ----------
+      const GLYPHS = {
+        'A': ['01110','10001','10001','11111','10001','10001','10001'],
+        'B': ['11110','10001','10001','11110','10001','10001','11110'],
+        'C': ['01111','10000','10000','10000','10000','10000','01111'],
+        'D': ['11110','10001','10001','10001','10001','10001','11110'],
+        'E': ['11111','10000','10000','11110','10000','10000','11111'],
+        'F': ['11111','10000','10000','11110','10000','10000','10000'],
+        'G': ['01111','10000','10000','10111','10001','10001','01110'],
+        'H': ['10001','10001','10001','11111','10001','10001','10001'],
+        'I': ['11111','00100','00100','00100','00100','00100','11111'],
+        'J': ['00111','00010','00010','00010','10010','10010','01100'],
+        'K': ['10001','10010','10100','11000','10100','10010','10001'],
+        'L': ['10000','10000','10000','10000','10000','10000','11111'],
+        'M': ['10001','11011','10101','10101','10001','10001','10001'],
+        'N': ['10001','11001','10101','10011','10001','10001','10001'],
+        'O': ['01110','10001','10001','10001','10001','10001','01110'],
+        'P': ['11110','10001','10001','11110','10000','10000','10000'],
+        'Q': ['01110','10001','10001','10001','10101','10010','01101'],
+        'R': ['11110','10001','10001','11110','10100','10010','10001'],
+        'S': ['01111','10000','10000','01110','00001','00001','11110'],
+        'T': ['11111','00100','00100','00100','00100','00100','00100'],
+        'U': ['10001','10001','10001','10001','10001','10001','01110'],
+        'V': ['10001','10001','10001','10001','10001','01010','00100'],
+        'W': ['10001','10001','10001','10101','10101','11011','10001'],
+        'X': ['10001','10001','01010','00100','01010','10001','10001'],
+        'Y': ['10001','10001','01010','00100','00100','00100','00100'],
+        'Z': ['11111','00001','00010','00100','01000','10000','11111'],
+        '0': ['01110','10011','10101','10101','11001','10001','01110'],
+        '1': ['00100','01100','00100','00100','00100','00100','01110'],
+        '2': ['01110','10001','00001','00110','01000','10000','11111'],
+        '3': ['11110','00001','00001','01110','00001','00001','11110'],
+        '4': ['00010','00110','01010','10010','11111','00010','00010'],
+        '5': ['11111','10000','10000','11110','00001','00001','11110'],
+        '6': ['01110','10000','10000','11110','10001','10001','01110'],
+        '7': ['11111','00001','00010','00100','01000','01000','01000'],
+        '8': ['01110','10001','10001','01110','10001','10001','01110'],
+        '9': ['01110','10001','10001','01111','00001','00001','01110'],
+        '-': ['00000','00000','00000','11111','00000','00000','00000'],
+        ' ': ['00000','00000','00000','00000','00000','00000','00000']
+      };
+
+      function flashCharactronString() {
+        const raw = (charactronInput.value || 'WHIRLWIND 1951').toUpperCase().replace(/[^A-Z0-9\- ]/g, '').trim();
+        state.charText = raw || 'SAGE 1955';
+        state.charIndex = 0;
+        state.charTimer = 0;
+        clearPersistBuffer();
+        playTone(1040, 0.08, 0.045, 'square');
+        logEvent(`Charactron matrix queued: "${state.charText}"`, 'hi');
+      }
+
+      charactronFlashBtn.addEventListener('click', flashCharactronString);
+      charactronInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') flashCharactronString();
+      });
+
+      // ---------- UI Helpers ----------
+      function clearPersistBuffer() {
+        pCtx.save();
+        pCtx.setTransform(1, 0, 0, 1, 0, 0);
+        pCtx.clearRect(0, 0, SIZE, SIZE);
+        pCtx.restore();
+      }
+
+      function updateTargetCard() {
+        const t = tracks.find(tr => tr.id === state.lockedTrackId);
+        if (!t) {
+          targetCard.classList.add('empty');
+          targetIdEl.textContent = 'NO TRACK LOCKED';
+          targetClassEl.textContent = 'STANDBY';
+          targetClassEl.classList.remove('hostile');
+          targetDetailEl.textContent = 'Aim the light gun reticle at any glowing radar return inside the P7 tube and click or tap to query its Charactron vector tag.';
+          interceptBtn.disabled = true;
+          return;
+        }
+        targetCard.classList.remove('empty');
+        targetIdEl.textContent = `${t.id} · ${t.callsign}`;
+        targetClassEl.textContent = t.type === 'hostile' ? 'UNKNOWN' : 'CIVIL';
+        targetClassEl.classList.toggle('hostile', t.type === 'hostile');
+        const polar = toPolar(t.x, t.y);
+        targetDetailEl.textContent = `BRG ${String(polar.brg).padStart(3, '0')}° · RNG ${String(polar.nm).padStart(3, '0')} NM · ALT ${(t.alt / 1000).toFixed(0)}k FT · ${t.knots} KTS` + (t.interceptedBy ? ' · INTERCEPT EN ROUTE' : '');
+        interceptBtn.disabled = !!t.interceptedBy;
+      }
+
+      function toPolar(x, y) {
+        const dx = x - CX;
+        const dy = y - CY;
+        let deg = Math.round((Math.atan2(dx, -dy) * 180) / Math.PI);
+        if (deg < 0) deg += 360;
+        const nm = Math.min(200, Math.round((Math.hypot(dx, dy) / RADIUS) * 180));
+        return { brg: deg, nm };
+      }
+
+      function toOctalCoord(x, y) {
+        const ox = Math.max(0, Math.min(1023, Math.round((x / SIZE) * 1023))).toString(8).padStart(4, '0');
+        const oy = Math.max(0, Math.min(1023, Math.round(((SIZE - y) / SIZE) * 1023))).toString(8).padStart(4, '0');
+        return `${ox}, ${oy}`;
+      }
+
+      function updateMode(newMode) {
+        state.mode = newMode;
+        modeTabs.forEach(tab => {
+          const active = tab.dataset.mode === newMode;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        charactronBar.classList.toggle('visible', newMode === 'charactron');
+        clearPersistBuffer();
+
+        if (newMode === 'sage') {
+          tubeStatusLabel.textContent = 'P7 PHOSPHOR · AN/FSQ-7 SECTOR 01';
+          crtHint.innerHTML = '<strong>LIGHT GUN:</strong> Aim crosshair over a blip and click/tap to lock track.';
+          logEvent('Loaded AN/FSQ-7 SAGE Cape Cod Sector 01', 'hi');
+        } else if (newMode === 'ball') {
+          tubeStatusLabel.textContent = 'P7 PHOSPHOR · MIT WHIRLWIND 1951 DEMO';
+          crtHint.innerHTML = '<strong>WHIRLWIND 1951:</strong> Click/tap inside the tube to impart a new ball impulse.';
+          state.ball = { x: CX - 135, y: CY - 105, vx: 155, vy: -30, r: 9, bounces: 0 };
+          logEvent('Loaded 1951 Whirlwind I Bouncing Ball program', 'hi');
+        } else {
+          tubeStatusLabel.textContent = 'P7 PHOSPHOR · CHARACTRON MATRIX DISK';
+          crtHint.innerHTML = '<strong>CHARACTRON:</strong> Type below &amp; press Enter to deflect glyphs onto P7 glass.';
+          state.charIndex = 0;
+          state.charTimer = 0;
+          logEvent(`Loaded Charactron stencil disk ("${state.charText}")`, 'hi');
+        }
+        playTone(620, 0.07, 0.05, 'triangle');
+      }
+
+      modeTabs.forEach(tab => {
+        tab.addEventListener('click', () => updateMode(tab.dataset.mode));
+      });
+
+      // ---------- Controls ----------
+      persistSlider.addEventListener('input', () => {
+        state.persistSec = parseFloat(persistSlider.value);
+        persistVal.textContent = `${state.persistSec.toFixed(1)} s`;
+      });
+      sweepSlider.addEventListener('input', () => {
+        state.sweepRpm = parseInt(sweepSlider.value, 10);
+        sweepVal.textContent = `${state.sweepRpm} RPM`;
+      });
+      gainSlider.addEventListener('input', () => {
+        state.gain = parseInt(gainSlider.value, 10) / 100;
+        gainVal.textContent = `${gainSlider.value}%`;
+      });
+
+      function bindToggle(btn, key, label) {
+        btn.addEventListener('click', () => {
+          state[key] = !state[key];
+          btn.classList.toggle('on', state[key]);
+          btn.setAttribute('aria-pressed', String(state[key]));
+          playTone(state[key] ? 740 : 420, 0.045, 0.035, 'triangle');
+          logEvent(`${label}: ${state[key] ? 'ON' : 'OFF'}`);
+        });
+      }
+      bindToggle(toggleMapBtn, 'showMap', 'Cape Cod vector map');
+      bindToggle(toggleRingsBtn, 'showRings', 'Range rings');
+      bindToggle(toggleGridBtn, 'showGrid', 'Octal grid');
+
+      clearTubeBtn.addEventListener('click', () => {
+        clearPersistBuffer();
+        playTone(300, 0.09, 0.04, 'sawtooth', 140);
+        logEvent('P7 phosphor buffer erased');
+      });
+
+      spawnBogieBtn.addEventListener('click', () => {
+        if (state.mode !== 'sage') updateMode('sage');
+        const t = createTrack('hostile');
+        tracks.push(t);
+        playTone(540, 0.08, 0.05, 'square', 680);
+        logEvent(`New unknown return detected: ${t.id} (${t.callsign})`, 'warn');
+      });
+
+      interceptBtn.addEventListener('click', () => {
+        const target = tracks.find(t => t.id === state.lockedTrackId);
+        if (!target || target.interceptedBy) return;
+        const intId = `F89-${interceptors.length + 1}`;
+        target.interceptedBy = intId;
+        interceptors.push({
+          id: intId,
+          targetId: target.id,
+          x: OTIS_POS.x,
+          y: OTIS_POS.y,
+          speed: 44
+        });
+        state.interceptCount++;
+        interceptCountReadout.textContent = String(state.interceptCount).padStart(2, '0');
+        updateTargetCard();
+        playTone(980, 0.06, 0.06, 'square');
+        setTimeout(() => playTone(1240, 0.08, 0.05, 'square'), 70);
+        logEvent(`Dispatched ${intId} from Otis AFB -> ${target.id}`, 'hi');
+      });
+
+      // ---------- Light Gun Pointer Handling ----------
+      function getCanvasPoint(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((clientX - rect.left) / rect.width) * SIZE,
+          y: ((clientY - rect.top) / rect.height) * SIZE
+        };
+      }
+
+      function fireLightGun(px, py) {
+        state.gunX = px;
+        state.gunY = py;
+        state.triggerFlash = 1.0;
+
+        if (state.mode === 'ball') {
+          const dx = px - state.ball.x;
+          const dy = py - state.ball.y;
+          state.ball.vx = Math.max(-280, Math.min(280, dx * 1.15));
+          state.ball.vy = Math.max(-310, Math.min(-90, dy * 1.1 - 140));
+          playTone(460, 0.09, 0.05, 'triangle', 220);
+          logEvent('Light gun impulse applied to 1951 ball');
+          return;
+        }
+
+        if (state.mode === 'charactron') {
+          flashCharactronString();
+          return;
+        }
+
+        // SAGE Light Gun lock search
+        let best = null;
+        let bestDist = 36; // generous touch/click aperture
+        for (const t of tracks) {
+          const d = Math.hypot(t.x - px, t.y - py);
+          if (d < bestDist) {
+            bestDist = d;
+            best = t;
+          }
+        }
+        if (best) {
+          state.lockedTrackId = best.id;
+          best.flash = 1.0;
+          updateTargetCard();
+          playTone(1320, 0.05, 0.06, 'sine');
+          setTimeout(() => playTone(1760, 0.06, 0.05, 'sine'), 45);
+          logEvent(`Photomultiplier LOCK: ${best.id} (${best.callsign})`, 'hi');
+        } else {
+          playTone(260, 0.06, 0.035, 'triangle', 180);
+          logEvent(`No return at ${toOctalCoord(px, py)}`);
+        }
+      }
+
+      screenWrap.addEventListener('pointermove', (e) => {
+        const pt = getCanvasPoint(e.clientX, e.clientY);
+        const inside = Math.hypot(pt.x - CX, pt.y - CY) <= RADIUS;
+        state.gunInside = inside;
+        if (inside) {
+          state.gunX = pt.x;
+          state.gunY = pt.y;
+          coordReadout.textContent = toOctalCoord(pt.x, pt.y);
+          const pol = toPolar(pt.x, pt.y);
+          polarReadout.textContent = `${String(pol.brg).padStart(3, '0')}° / ${String(pol.nm).padStart(3, '0')} NM`;
+        }
+      });
+
+      screenWrap.addEventListener('pointerleave', () => {
+        state.gunInside = false;
+      });
+
+      screenWrap.addEventListener('pointerdown', (e) => {
+        const pt = getCanvasPoint(e.clientX, e.clientY);
+        if (Math.hypot(pt.x - CX, pt.y - CY) <= RADIUS + 10) {
+          state.gunInside = true;
+          fireLightGun(pt.x, pt.y);
+        }
+      });
+
+      // ---------- Simulation Update ----------
+      function updateSimulation(dt) {
+        if (state.triggerFlash > 0) {
+          state.triggerFlash = Math.max(0, state.triggerFlash - dt * 4.5);
+        }
+
+        if (state.mode === 'sage') {
+          const prevAngle = state.sweepAngle;
+          const omega = (state.sweepRpm * Math.PI * 2) / 60;
+          state.sweepAngle = (state.sweepAngle + omega * dt) % (Math.PI * 2);
+
+          // Move tracks & detect sweep hit
+          for (let i = tracks.length - 1; i >= 0; i--) {
+            const t = tracks[i];
+            t.x += t.vx * dt;
+            t.y += t.vy * dt;
+            t.flash = Math.max(0, t.flash - dt * 0.65);
+
+            // Calculate track angle clockwise from north
+            let tAngle = Math.atan2(t.x - CX, -(t.y - CY));
+            if (tAngle < 0) tAngle += Math.PI * 2;
+
+            const crossed = prevAngle <= state.sweepAngle
+              ? (tAngle >= prevAngle && tAngle <= state.sweepAngle)
+              : (tAngle >= prevAngle || tAngle <= state.sweepAngle);
+
+            if (crossed) {
+              t.flash = 1.0;
+              t.history.push({ x: t.x, y: t.y });
+              if (t.history.length > 5) t.history.shift();
+              stampBlipToPersist(t);
+              if (t.type === 'hostile') {
+                playTone(820, 0.035, 0.018, 'sine');
+              }
+            }
+
+            // Wrap/respawn if leaving sector
+            if (Math.hypot(t.x - CX, t.y - CY) > RADIUS * 0.96) {
+              const replacement = createTrack(t.type);
+              if (state.lockedTrackId === t.id) state.lockedTrackId = null;
+              tracks[i] = replacement;
+            }
+          }
+
+          // Move interceptors
+          for (let i = interceptors.length - 1; i >= 0; i--) {
+            const ic = interceptors[i];
+            const tgt = tracks.find(t => t.id === ic.targetId);
+            if (!tgt) {
+              interceptors.splice(i, 1);
+              continue;
+            }
+            const dx = tgt.x - ic.x;
+            const dy = tgt.y - ic.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 10) {
+              stampBurstToPersist(tgt.x, tgt.y);
+              playTone(1080, 0.12, 0.06, 'sawtooth', 320);
+              logEvent(`${ic.id} intercepted ${tgt.id} (${tgt.callsign})`, 'hi');
+              if (state.lockedTrackId === tgt.id) state.lockedTrackId = null;
+              const tIdx = tracks.indexOf(tgt);
+              if (tIdx >= 0) tracks.splice(tIdx, 1);
+              interceptors.splice(i, 1);
+              // Keep sector alive
+              if (tracks.length < 4) tracks.push(createTrack(Math.random() < 0.45 ? 'hostile' : 'civil'));
+              updateTargetCard();
+            } else {
+              ic.x += (dx / dist) * ic.speed * dt;
+              ic.y += (dy / dist) * ic.speed * dt;
+              // Draw interceptor trail onto P7 buffer
+              pCtx.fillStyle = `rgba(184, 242, 255, ${0.75 * state.gain})`;
+              pCtx.fillRect(ic.x - 1.2, ic.y - 1.2, 2.4, 2.4);
+            }
+          }
+
+          trackCountReadout.textContent = String(tracks.length).padStart(2, '0');
+          if (state.lockedTrackId) updateTargetCard();
+        } else if (state.mode === 'ball') {
+          const b = state.ball;
+          const floorY = CY + RADIUS * 0.62;
+          b.vy += 420 * dt;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+
+          // Keep inside floor & circular wall
+          if (b.y + b.r > floorY) {
+            b.y = floorY - b.r;
+            b.vy = -Math.abs(b.vy) * 0.86;
+            b.bounces++;
+            playTone(220, 0.06, 0.04, 'triangle', 120);
+            if (Math.abs(b.vy) < 40) {
+              b.vy = -290;
+              b.vx = (Math.random() > 0.5 ? 1 : -1) * (135 + Math.random() * 65);
+            }
+          }
+          const dCenter = Math.hypot(b.x - CX, b.y - CY);
+          if (dCenter > RADIUS - b.r - 12 && b.y < floorY - 2) {
+            const nx = (b.x - CX) / dCenter;
+            const ny = (b.y - CY) / dCenter;
+            b.x = CX + nx * (RADIUS - b.r - 12);
+            b.y = CY + ny * (RADIUS - b.r - 12);
+            const dot = b.vx * nx + b.vy * ny;
+            b.vx -= 1.9 * dot * nx;
+            b.vy -= 1.9 * dot * ny;
+          }
+
+          // Stamp ball to P7 persist buffer
+          pCtx.beginPath();
+          pCtx.arc(b.x, b.y, b.r * 0.85, 0, Math.PI * 2);
+          pCtx.fillStyle = `rgba(155, 224, 90, ${0.88 * state.gain})`;
+          pCtx.fill();
+
+          pCtx.beginPath();
+          pCtx.moveTo(CX - RADIUS * 0.72, floorY);
+          pCtx.lineTo(CX + RADIUS * 0.72, floorY);
+          pCtx.strokeStyle = `rgba(155, 224, 90, 0.5)`;
+          pCtx.lineWidth = 2;
+          pCtx.stroke();
+        } else if (state.mode === 'charactron') {
+          state.charTimer += dt;
+          if (state.charTimer > 0.095) {
+            state.charTimer = 0;
+            const txt = state.charText;
+            const ch = txt[state.charIndex % txt.length];
+            drawCharactronGlyphToPersist(ch, state.charIndex % txt.length, txt.length);
+            if (ch !== ' ') playTone(920 + (state.charIndex % 5) * 90, 0.028, 0.015, 'square');
+            state.charIndex = (state.charIndex + 1) % txt.length;
+          }
+        }
+      }
+
+      function stampBlipToPersist(t) {
+        const g = Math.min(1.4, state.gain);
+        // Yellow-green persistence glow
+        pCtx.save();
+        const grad = pCtx.createRadialGradient(t.x, t.y, 1, t.x, t.y, 18);
+        grad.addColorStop(0, `rgba(155, 224, 90, ${0.95 * g})`);
+        grad.addColorStop(0.45, `rgba(92, 168, 50, ${0.55 * g})`);
+        grad.addColorStop(1, 'rgba(36, 72, 19, 0)');
+        pCtx.fillStyle = grad;
+        pCtx.beginPath();
+        pCtx.arc(t.x, t.y, 18, 0, Math.PI * 2);
+        pCtx.fill();
+
+        // Vector tag line
+        const vx = t.vx * 1.1;
+        const vy = t.vy * 1.1;
+        pCtx.strokeStyle = `rgba(155, 224, 90, ${0.78 * g})`;
+        pCtx.lineWidth = 1.5;
+        pCtx.beginPath();
+        pCtx.moveTo(t.x, t.y);
+        pCtx.lineTo(t.x + vx, t.y + vy);
+        pCtx.stroke();
+
+        // Small history dots
+        for (const h of t.history) {
+          pCtx.fillStyle = 'rgba(155, 224, 90, 0.45)';
+          pCtx.fillRect(h.x - 1.5, h.y - 1.5, 3, 3);
+        }
+
+        pCtx.font = '600 10px "JetBrains Mono", monospace';
+        pCtx.fillStyle = t.type === 'hostile' ? 'rgba(255, 176, 128, 0.9)' : 'rgba(155, 224, 90, 0.9)';
+        pCtx.fillText(t.callsign, t.x + 10, t.y - 8);
+        pCtx.restore();
+      }
+
+      function stampBurstToPersist(x, y) {
+        pCtx.save();
+        for (let r = 8; r <= 30; r += 11) {
+          pCtx.beginPath();
+          pCtx.arc(x, y, r, 0, Math.PI * 2);
+          pCtx.strokeStyle = 'rgba(184, 242, 255, 0.85)';
+          pCtx.lineWidth = 1.8;
+          pCtx.stroke();
+        }
+        pCtx.restore();
+      }
+
+      function drawCharactronGlyphToPersist(ch, idx, total) {
+        const pattern = GLYPHS[ch] || GLYPHS[' '];
+        const cols = Math.min(8, total);
+        const rows = Math.ceil(total / cols);
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const cellW = 46;
+        const cellH = 66;
+        const startX = CX - (cols * cellW) / 2 + col * cellW + 8;
+        const startY = CY - (rows * cellH) / 2 + row * cellH + 8;
+        const dot = 5.4;
+
+        pCtx.save();
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 5; c++) {
+            if (pattern[r][c] === '1') {
+              const x = startX + c * (dot + 1.2);
+              const y = startY + r * (dot + 1.4);
+              pCtx.fillStyle = `rgba(184, 242, 255, ${0.95 * state.gain})`;
+              pCtx.fillRect(x, y, dot, dot);
+              pCtx.fillStyle = `rgba(155, 224, 90, ${0.55 * state.gain})`;
+              pCtx.fillRect(x - 1, y - 1, dot + 2, dot + 2);
+            }
+          }
+        }
+        pCtx.restore();
+      }
+
+      // ---------- Render Loop ----------
+      function render(dt) {
+        // Decay P7 offscreen persistence layer smoothly
+        const fadeAlpha = Math.min(0.28, Math.max(0.004, dt / state.persistSec));
+        pCtx.save();
+        pCtx.globalCompositeOperation = 'destination-out';
+        pCtx.fillStyle = `rgba(0, 0, 0, ${fadeAlpha})`;
+        pCtx.fillRect(0, 0, SIZE, SIZE);
+        pCtx.restore();
+
+        // Base CRT dark phosphor background
+        ctx.save();
+        ctx.clearRect(0, 0, SIZE, SIZE);
+        ctx.beginPath();
+        ctx.arc(CX, CY, RADIUS, 0, Math.PI * 2);
+        ctx.clip();
+
+        const bgGrad = ctx.createRadialGradient(CX, CY, 10, CX, CY, RADIUS);
+        bgGrad.addColorStop(0, '#07110a');
+        bgGrad.addColorStop(0.7, '#030805');
+        bgGrad.addColorStop(1, '#010302');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, SIZE, SIZE);
+
+        // Optional Octal Grid
+        if (state.showGrid) {
+          ctx.strokeStyle = 'rgba(155, 224, 90, 0.09)';
+          ctx.lineWidth = 1;
+          const step = SIZE / 8;
+          for (let i = 1; i < 8; i++) {
+            ctx.beginPath();
+            ctx.moveTo(i * step, 0);
+            ctx.lineTo(i * step, SIZE);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(0, i * step);
+            ctx.lineTo(SIZE, i * step);
+            ctx.stroke();
+          }
+        }
+
+        // Range Rings
+        if (state.showRings) {
+          ctx.strokeStyle = 'rgba(155, 224, 90, 0.16)';
+          ctx.lineWidth = 1;
+          for (const frac of [0.25, 0.5, 0.75, 1.0]) {
+            ctx.beginPath();
+            ctx.arc(CX, CY, RADIUS * frac, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          // Crosshair axes
+          ctx.strokeStyle = 'rgba(155, 224, 90, 0.12)';
+          ctx.beginPath();
+          ctx.moveTo(CX - RADIUS, CY);
+          ctx.lineTo(CX + RADIUS, CY);
+          ctx.moveTo(CX, CY - RADIUS);
+          ctx.lineTo(CX, CY + RADIUS);
+          ctx.stroke();
+        }
+
+        // Cape Cod Coastline Vector Map
+        if (state.showMap && state.mode === 'sage') {
+          ctx.strokeStyle = 'rgba(155, 224, 90, 0.28)';
+          ctx.lineWidth = 1.4;
+          for (const poly of CAPE_COD_VECTORS) {
+            ctx.beginPath();
+            poly.forEach((pt, idx) => {
+              const px = CX + pt[0] * RADIUS;
+              const py = CY + pt[1] * RADIUS;
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            ctx.stroke();
+          }
+          // Otis AFB base symbol
+          ctx.strokeStyle = 'rgba(217, 155, 67, 0.65)';
+          ctx.strokeRect(OTIS_POS.x - 4, OTIS_POS.y - 4, 8, 8);
+          ctx.fillStyle = 'rgba(217, 155, 67, 0.75)';
+          ctx.font = '600 9px "JetBrains Mono", monospace';
+          ctx.fillText('OTIS AFB', OTIS_POS.x + 8, OTIS_POS.y + 3);
+        }
+
+        // Composite P7 persistence buffer
+        ctx.drawImage(persistCanvas, 0, 0);
+
+        // Mode-specific bright blue-white electron flash layer
+        if (state.mode === 'sage') {
+          // Rotating phosphor sweep wedge
+          const drawAngle = state.sweepAngle - Math.PI / 2;
+          const trailSpan = 0.42;
+          for (let i = 0; i < 14; i++) {
+            const a0 = drawAngle - (i / 14) * trailSpan;
+            const a1 = drawAngle - ((i + 1) / 14) * trailSpan;
+            ctx.beginPath();
+            ctx.moveTo(CX, CY);
+            ctx.arc(CX, CY, RADIUS, a1, a0);
+            ctx.closePath();
+            const alpha = (1 - i / 14) * 0.16 * state.gain;
+            ctx.fillStyle = `rgba(155, 224, 90, ${alpha})`;
+            ctx.fill();
+          }
+          // Leading bright blue-white sweep beam
+          ctx.strokeStyle = `rgba(184, 242, 255, ${0.85 * state.gain})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(CX, CY);
+          ctx.lineTo(CX + Math.cos(drawAngle) * RADIUS, CY + Math.sin(drawAngle) * RADIUS);
+          ctx.stroke();
+
+          // Live flash core for recently swept tracks
+          for (const t of tracks) {
+            if (t.flash > 0.05) {
+              ctx.beginPath();
+              ctx.arc(t.x, t.y, 4.2, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(218, 250, 255, ${t.flash})`;
+              ctx.fill();
+            }
+            if (t.id === state.lockedTrackId) {
+              ctx.strokeStyle = t.type === 'hostile' ? '#ff9f86' : '#b8f2ff';
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.arc(t.x, t.y, 16, 0, Math.PI * 2);
+              ctx.stroke();
+              // Lock brackets
+              ctx.beginPath();
+              ctx.moveTo(t.x - 20, t.y - 12); ctx.lineTo(t.x - 12, t.y - 20);
+              ctx.moveTo(t.x + 12, t.y - 20); ctx.lineTo(t.x + 20, t.y - 12);
+              ctx.moveTo(t.x - 20, t.y + 12); ctx.lineTo(t.x - 12, t.y + 20);
+              ctx.moveTo(t.x + 12, t.y + 20); ctx.lineTo(t.x + 20, t.y + 12);
+              ctx.stroke();
+            }
+          }
+
+          // Interceptors
+          for (const ic of interceptors) {
+            ctx.beginPath();
+            ctx.arc(ic.x, ic.y, 3.8, 0, Math.PI * 2);
+            ctx.fillStyle = '#b8f2ff';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(184, 242, 255, 0.7)';
+            ctx.beginPath();
+            ctx.arc(ic.x, ic.y, 8, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        } else if (state.mode === 'ball') {
+          const b = state.ball;
+          const g = ctx.createRadialGradient(b.x, b.y, 1, b.x, b.y, b.r * 2.2);
+          g.addColorStop(0, '#ffffff');
+          g.addColorStop(0.4, 'rgba(184, 242, 255, 0.9)');
+          g.addColorStop(1, 'rgba(155, 224, 90, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r * 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Degree ticks inside bezel rim
+        ctx.strokeStyle = 'rgba(217, 155, 67, 0.42)';
+        ctx.fillStyle = 'rgba(217, 155, 67, 0.75)';
+        ctx.font = '600 9px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let deg = 0; deg < 360; deg += 10) {
+          const rad = (deg * Math.PI) / 180 - Math.PI / 2;
+          const major = deg % 30 === 0;
+          const r1 = RADIUS - (major ? 10 : 5);
+          ctx.lineWidth = major ? 1.4 : 0.8;
+          ctx.beginPath();
+          ctx.moveTo(CX + Math.cos(rad) * r1, CY + Math.sin(rad) * r1);
+          ctx.lineTo(CX + Math.cos(rad) * RADIUS, CY + Math.sin(rad) * RADIUS);
+          ctx.stroke();
+          if (major) {
+            const rt = RADIUS - 21;
+            ctx.fillText(String(deg).padStart(3, '0'), CX + Math.cos(rad) * rt, CY + Math.sin(rad) * rt);
+          }
+        }
+
+        // Light Gun Reticle
+        if (state.gunInside || state.triggerFlash > 0) {
+          const gx = state.gunX;
+          const gy = state.gunY;
+          const rad = 18 + state.triggerFlash * 16;
+          ctx.strokeStyle = state.triggerFlash > 0 ? '#ffffff' : 'rgba(184, 242, 255, 0.8)';
+          ctx.lineWidth = state.triggerFlash > 0 ? 2.2 : 1.2;
+          ctx.beginPath();
+          ctx.arc(gx, gy, rad, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(gx - 26, gy); ctx.lineTo(gx - 7, gy);
+          ctx.moveTo(gx + 7, gy); ctx.lineTo(gx + 26, gy);
+          ctx.moveTo(gx, gy - 26); ctx.lineTo(gx, gy - 7);
+          ctx.moveTo(gx, gy + 7); ctx.lineTo(gx, gy + 26);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+
+        // Update beam readout
+        const degNow = Math.round((state.sweepAngle * 180) / Math.PI) % 360;
+        beamReadout.textContent = `SWEEP: ${String(degNow).padStart(3, '0')}° · ${state.fps} FPS`;
+      }
+
+      // ---------- Animation Loop ----------
+      let frameAcc = 0;
+      let frameCount = 0;
+      function loop(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - state.lastTs) / 1000));
+        state.lastTs = now;
+        frameAcc += dt;
+        frameCount++;
+        if (frameAcc >= 0.5) {
+          state.fps = Math.round(frameCount / frameAcc);
+          frameAcc = 0;
+          frameCount = 0;
+        }
+        updateSimulation(dt);
+        render(dt);
+        requestAnimationFrame(loop);
+      }
+
+      // ---------- Chronicle Timeline Data ----------
+      const CHRONICLE = [
+        {
+          year: '1944–1949',
+          tag: '1944 · PROJECT WHIRLWIND',
+          title: 'Built To Be Fast Enough',
+          teaser: 'Jay Forrester pivots an analog flight simulator into a parallel digital computer.',
+          body: 'Originally commissioned by the U.S. Navy as an airplane stability analyzer, Jay Forrester abandoned analog electronics in favor of a 16-bit parallel digital machine fast enough to respond to a pilot in real time—setting the template for interactive computing.',
+          mode: 'sage',
+          specs: [
+            'ARCHITECT: Jay Forrester & Robert Everett',
+            'ORIGIN: MIT Servomechanisms Laboratory',
+            'BREAKTHROUGH: Parallel 16-bit real-time bus',
+            'GOAL: Live simulation, not batch printouts'
+          ]
+        },
+        {
+          year: '1951',
+          tag: '1951 · MIT WHIRLWIND I',
+          title: 'The Bouncing Ball Demo',
+          teaser: 'Charles Adams & Robert Everett animate physics live on a 16-inch CRT.',
+          body: 'To prove Whirlwind could drive live graphics, engineers programmed a bouncing ball that obeyed gravity and lost height with every bounce across a glowing P7 phosphor tube—arguably the first real-time computer animation.',
+          mode: 'ball',
+          specs: [
+            'WORD SIZE: 16-bit parallel binary',
+            'CLOCK RATE: ~20,000 instructions/sec',
+            'VACUUM TUBES: ~5,000 tubes (150 kW)',
+            'DISPLAY: 16-inch P7 dual-layer CRT'
+          ]
+        },
+        {
+          year: '1953',
+          tag: '1953 · MAGNETIC CORE',
+          title: 'Core Memory Arrives',
+          teaser: 'Replacing fragile electrostatic tubes with woven ferrite rings.',
+          body: 'Whirlwind’s electrostatic storage tubes failed constantly. Forrester’s team invented coincident-current magnetic core memory, doubling operating speed and pushing uptime above 90%—a breakthrough that powered computers for the next two decades.',
+          mode: 'sage',
+          specs: [
+            'ARRAY: 32×32×17 ferrite core planes',
+            'ACCESS TIME: ~8 microseconds',
+            'RELIABILITY: Over 90% live uptime',
+            'IMPACT: Standard RAM until 1970s DRAM'
+          ]
+        },
+        {
+          year: '1955',
+          tag: '1955 · CHARACTRON TUBE',
+          title: 'Stencil-Beam Typography',
+          teaser: 'Drawing crisp radar callsigns with a metal stencil disk inside glass.',
+          body: 'Instead of wasting CPU cycles tracing every letter as tiny line segments, Stromberg-Carlson’s Charactron C19K fired electrons through a tiny etched metal matrix disk containing 64 symbols, projecting crisp characters straight onto P7 phosphor.',
+          mode: 'charactron',
+          specs: [
+            'MATRIX DISK: 64 etched stencil glyphs',
+            'SCREEN: 19-inch round P7 phosphor',
+            'SPEED: Instant single-beam character snap',
+            'USAGE: Aircraft IDs, altitude & vector tags'
+          ]
+        },
+        {
+          year: '1955–1958',
+          tag: '1958 · AN/FSQ-7 SAGE',
+          title: 'Continental Light Gun Network',
+          teaser: '24 radar bunkers linking North America with interactive point-and-click.',
+          body: 'Every AN/FSQ-7 SAGE console handed operators a pistol-grip light gun containing a photomultiplier tube. Aiming at any radar blip and squeezing the trigger interrupted the computer to lock the track and vector interceptors—years before the mouse existed.',
+          mode: 'sage',
+          specs: [
+            'WEIGHT: ~250 tons per dual-duplex site',
+            'TUBES: ~55,000 vacuum tubes per center',
+            'INPUT: Light gun + vector action buttons',
+            'POWER: 3 megawatts per direction center'
+          ]
+        },
+        {
+          year: '1963',
+          tag: '1963 · LEGACY TO SKETCHPAD',
+          title: 'From Radar to CAD & GUIs',
+          teaser: 'Ivan Sutherland turns the light-gun concept into modern graphics.',
+          body: 'The direct descendants of Whirlwind’s CRT and light gun became MIT’s TX-0 and TX-2 computers, where Ivan Sutherland built Sketchpad in 1963—introducing object-oriented vector drawing, constraints, and the foundations of every GUI.',
+          mode: 'ball',
+          specs: [
+            'SUCCESSOR: Lincoln Lab TX-0 & TX-2',
+            'SOFTWARE: Ivan Sutherland’s Sketchpad',
+            'LINEAGE: Light gun -> Light pen -> Mouse',
+            'LEGACY: Real-time interactive displays'
+          ]
+        }
+      ];
+
+      const timelineGrid = document.getElementById('timelineGrid');
+      const dossierYear = document.getElementById('dossierYear');
+      const dossierTitle = document.getElementById('dossierTitle');
+      const dossierBody = document.getElementById('dossierBody');
+      const dossierSpecs = document.getElementById('dossierSpecs');
+      const dossierLaunchBtn = document.getElementById('dossierLaunchBtn');
+      let selectedEra = CHRONICLE[1];
+
+      function renderChronicle() {
+        timelineGrid.innerHTML = '';
+        CHRONICLE.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'era-card' + (item === selectedEra ? ' active' : '');
+          btn.innerHTML = `
+            <div class="era-year">${item.year}</div>
+            <h3 class="era-title">${item.title}</h3>
+            <p class="era-teaser">${item.teaser}</p>
+          `;
+          btn.addEventListener('click', () => {
+            selectedEra = item;
+            renderChronicle();
+            updateDossier();
+          });
+          timelineGrid.appendChild(btn);
+        });
+      }
+
+      function updateDossier() {
+        dossierYear.textContent = selectedEra.tag;
+        dossierTitle.textContent = selectedEra.title;
+        dossierBody.textContent = selectedEra.body;
+        dossierSpecs.innerHTML = selectedEra.specs
+          .map(line => {
+            const parts = line.split(': ');
+            return `<div><strong>${parts[0]}:</strong> ${parts.slice(1).join(': ')}</div>`;
+          })
+          .join('');
+      }
+
+      dossierLaunchBtn.addEventListener('click', () => {
+        updateMode(selectedEra.mode);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // ---------- Init ----------
+      seedTracks();
+      renderChronicle();
+      updateDossier();
+      logEvent('Whirlwind P7 CRT warmed up. Sector 01 online.', 'hi');
+      logEvent('Aim light gun reticle at radar blips to lock tracks.');
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
